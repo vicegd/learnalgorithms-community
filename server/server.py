@@ -1251,7 +1251,7 @@ def clean_task(data, partial=False):
         due = data.get("due")
         if due in (None, ""):
             out["due"] = None
-        elif isinstance(due, str) and DATE_RE_STRICT.match(due):
+        elif isinstance(due, str) and DATE_RE_STRICT.fullmatch(due):
             try:
                 dt.date.fromisoformat(due)
             except ValueError:
@@ -1327,11 +1327,11 @@ def badge_signature(payload):
 
 
 def valid_page(value):
-    return isinstance(value, str) and len(value) <= 200 and bool(PAGE_RE.match(value))
+    return isinstance(value, str) and len(value) <= 200 and bool(PAGE_RE.fullmatch(value))
 
 
 def valid_telemetry_page(value):
-    return isinstance(value, str) and len(value) <= 200 and bool(TELEMETRY_PAGE_RE.match(value))
+    return isinstance(value, str) and len(value) <= 200 and bool(TELEMETRY_PAGE_RE.fullmatch(value))
 
 
 def clean_meta(value):
@@ -1371,7 +1371,7 @@ def parse_event(raw):
         raise ValueError("invalid page")
     normalized_page = "/" if page in ("", "/") else page.rstrip("/")
     session_id = raw.get("sessionId")
-    if not isinstance(session_id, str) or not CLIENT_RE.match(session_id):
+    if not isinstance(session_id, str) or not CLIENT_RE.fullmatch(session_id):
         raise ValueError("invalid sessionId")
     duration_ms = raw.get("durationMs")
     if duration_ms is not None:
@@ -1387,12 +1387,12 @@ def parse_event(raw):
     referrer = raw.get("referrer")
     if referrer is not None:
         referrer = str(referrer).lower()[:100]
-        if not REFERRER_RE.match(referrer):
+        if not REFERRER_RE.fullmatch(referrer):
             referrer = None
     lang = raw.get("lang")
     if lang is not None:
         lang = str(lang).lower()[:3]
-        if not LANG_RE.match(lang):
+        if not LANG_RE.fullmatch(lang):
             lang = None
     return {
         "referrer": referrer,
@@ -1825,6 +1825,8 @@ class QuestionNotifier:
 LIVE_MAX_OPTIONS = 8
 LIVE_IDLE_AFTER = 3 * 3600     # seconds without any teacher action
 LIVE_RATE_LIMIT = 120          # votes per window, per phone
+LIVE_IP_RATE_LIMIT = 3000      # votes per window and IP: a campus shares one, but the phones are told apart by an id that anyone can invent
+LIVE_MAX_VOTERS = 1000         # phones per question
 
 
 LIVE_SOURCES = ("practice", "flashcards")  # the tool of the web that a question comes from, shown under it
@@ -1836,7 +1838,7 @@ def clean_live_question(q):
         return None
     qid, text, options, correct = q.get("id"), q.get("text"), q.get("options"), q.get("correct")
     multiple = q.get("multiple") is True
-    if not (isinstance(qid, str) and re.match(r"^[a-z0-9-]{1,60}$", qid)):
+    if not (isinstance(qid, str) and re.fullmatch(r"^[a-z0-9-]{1,60}$", qid)):
         return None
     if not (isinstance(text, str) and 0 < len(text.strip()) <= 600):
         return None
@@ -1864,7 +1866,7 @@ def clean_live_question(q):
     title = title.strip()[:80] if isinstance(title, str) else ""
     num = lambda v: v if isinstance(v, int) and not isinstance(v, bool) else None
     set_name = q.get("set")
-    set_name = set_name if isinstance(set_name, str) and re.match(r"^[a-z0-9-]{1,40}$", set_name) else ""
+    set_name = set_name if isinstance(set_name, str) and re.fullmatch(r"^[a-z0-9-]{1,40}$", set_name) else ""
     source = q.get("source") if q.get("source") in LIVE_SOURCES else ""
     return {"id": qid, "set": set_name, "text": text.strip(), "options": [o.strip() for o in options],
             "correct": correct, "multiple": multiple, "why": [w.strip() for w in why],
@@ -1887,6 +1889,7 @@ class LiveSession:
 
     def _expire(self):
         if self.phase != "idle" and self.clock() - self.touched > LIVE_IDLE_AFTER:
+            self._record()   # if the teacher forgot to close the question
             self.phase, self.question, self.votes = "idle", None, {}
 
     def _counts(self):
@@ -1933,6 +1936,8 @@ class LiveSession:
                 choice = tuple(sorted(choice))
             elif not ok(choice):
                 return None
+            if voter not in self.votes and len(self.votes) >= LIVE_MAX_VOTERS:
+                return False
             self.votes[voter] = choice   # a phone may change its answer while it is open
             return True
 
@@ -1992,6 +1997,7 @@ class App:
         self.notifier = notifier or QuestionNotifier()
         self.live = LiveSession(record=self.record_live)
         self.live_limiter = RateLimiter(LIVE_RATE_LIMIT, RATE_WINDOW)
+        self.live_ip_limiter = RateLimiter(LIVE_IP_RATE_LIMIT, RATE_WINDOW)
 
     def record_live(self, q, counts, total, right, run_key):
         today = dt.datetime.now(dt.timezone.utc).date()
@@ -2094,7 +2100,7 @@ def make_handler(app):
                 if not self.is_admin():
                     return self.send_json(401, {"error": "unauthorized"}, {"WWW-Authenticate": "Bearer"})
                 course = urllib.parse.parse_qs(url.query).get("course", [""])[0]
-                if course and not re.match(r"^\d{4}-\d{4}$", course):
+                if course and not re.fullmatch(r"^\d{4}-\d{4}$", course):
                     return self.send_json(400, {"error": "invalid course"})
                 return self.send_json(200, app.store.live_history(course or None), {"Cache-Control": "no-store"})
             if url.path == "/admin/live":
@@ -2115,8 +2121,8 @@ def make_handler(app):
                     log.exception("popular: query failed")
                     data = []
                 return self.send_json(200, {"pages": data}, {"Cache-Control": "public, max-age=300"})
-            md = re.match(r"^/admin/docs/([a-z0-9-]+)(?:/versions/(\d+))?$", url.path)
-            if md and DOC_NAME_RE.match(md.group(1)):
+            md = re.fullmatch(r"^/admin/docs/([a-z0-9-]+)(?:/versions/(\d+))?$", url.path)
+            if md and DOC_NAME_RE.fullmatch(md.group(1)):
                 if not self.is_admin():
                     return self.send_json(401, {"error": "unauthorized"}, {"WWW-Authenticate": "Bearer"})
                 if md.group(2):
@@ -2286,21 +2292,21 @@ def make_handler(app):
 
         def do_DELETE(self):
             url = urllib.parse.urlparse(self.path)
-            mtk = re.match(r"^/admin/tasks/(\d+)$", url.path)
+            mtk = re.fullmatch(r"^/admin/tasks/(\d+)$", url.path)
             if mtk:
                 if not self.is_admin():
                     return self.send_json(401, {"error": "unauthorized"}, {"WWW-Authenticate": "Bearer"})
                 if not app.store.delete_task(int(mtk.group(1))):
                     return self.send_json(404, {"error": "not found"})
                 return self.send_json(200, {"status": "deleted", "id": int(mtk.group(1))}, {"Cache-Control": "no-store"})
-            mq = re.match(r"^/admin/questions/(\d+)$", url.path)
+            mq = re.fullmatch(r"^/admin/questions/(\d+)$", url.path)
             if mq:
                 if not self.is_admin():
                     return self.send_json(401, {"error": "unauthorized"}, {"WWW-Authenticate": "Bearer"})
                 if not app.store.delete_question(int(mq.group(1))):
                     return self.send_json(404, {"error": "not found"})
                 return self.send_json(200, {"status": "deleted", "id": int(mq.group(1))}, {"Cache-Control": "no-store"})
-            m = re.match(r"^/admin/report/history/(\d+)$", url.path)
+            m = re.fullmatch(r"^/admin/report/history/(\d+)$", url.path)
             if not m:
                 return self.send_json(404, {"error": "not found"})
             auth = self.headers.get("Authorization", "")
@@ -2325,10 +2331,10 @@ def make_handler(app):
                 return self.post_report_interpret()
             if path == "/admin/tasks":
                 return self.post_tasks()
-            mdoc = re.match(r"^/admin/docs/([a-z0-9-]+)$", path)
-            if mdoc and DOC_NAME_RE.match(mdoc.group(1)):
+            mdoc = re.fullmatch(r"^/admin/docs/([a-z0-9-]+)$", path)
+            if mdoc and DOC_NAME_RE.fullmatch(mdoc.group(1)):
                 return self.post_doc(mdoc.group(1))
-            mt = re.match(r"^/admin/tasks/(\d+)$", path)
+            mt = re.fullmatch(r"^/admin/tasks/(\d+)$", path)
             if mt:
                 return self.post_task_update(int(mt.group(1)))
             if path == "/questions":
@@ -2343,7 +2349,7 @@ def make_handler(app):
                 return self.post_live_vote()
             if path == "/admin/live":
                 return self.post_live_command()
-            m = re.match(r"^/admin/questions/(\d+)/answer$", path)
+            m = re.fullmatch(r"^/admin/questions/(\d+)/answer$", path)
             if m:
                 return self.post_question_answer(int(m.group(1)))
             self.send_json(404, {"error": "not found"})
@@ -2427,7 +2433,7 @@ def make_handler(app):
             if data is None:
                 return self.send_json(400, {"error": "invalid request"})
             block, lang, code = data.get("block"), data.get("lang"), data.get("code")
-            if not isinstance(block, str) or not BLOCK_RE.match(block):
+            if not isinstance(block, str) or not BLOCK_RE.fullmatch(block):
                 return self.send_json(400, {"error": "invalid block"})
             if lang not in RUN_LANGS:
                 return self.send_json(400, {"error": "invalid lang"})
@@ -2445,7 +2451,7 @@ def make_handler(app):
                 return self.send_json(404, {"error": "unknown block"})
             files = {}
             for name, text in entry["files"].items():
-                if not isinstance(name, str) or not RUN_FILE_RE.match(name) or not isinstance(text, str):
+                if not isinstance(name, str) or not RUN_FILE_RE.fullmatch(name) or not isinstance(text, str):
                     return self.send_json(502, {"error": "invalid program"})
                 files[name] = insert_code(text, code)
             try:
@@ -2496,7 +2502,7 @@ def make_handler(app):
                 if not isinstance(t, str):
                     return self.send_json(400, {"error": "invalid tickets"})
                 t = t.strip().upper()
-                if not TICKET_RE.match(t):
+                if not TICKET_RE.fullmatch(t):
                     return self.send_json(400, {"error": "invalid tickets"})
                 clean.append(t)
             return self.send_json(200, {"questions": app.store.question_status(clean)}, {"Cache-Control": "no-store"})
@@ -2553,7 +2559,7 @@ def make_handler(app):
             except ValueError as e:
                 return self.send_json(400, {"error": str(e)})
             client = data.get("client")
-            if client is not None and (not isinstance(client, str) or not CLIENT_RE.match(client)):
+            if client is not None and (not isinstance(client, str) or not CLIENT_RE.fullmatch(client)):
                 return self.send_json(400, {"error": "invalid client"})
             elapsed = data.get("elapsed")
             if data.get("website") or (isinstance(elapsed, (int, float)) and elapsed < MIN_TIME_ON_PAGE_MS):
@@ -2685,7 +2691,7 @@ def make_handler(app):
             # told apart by a random identifier that the browser creates when it
             # first votes; it is hashed together with the IP and never stored.
             client = data.get("client")
-            if client is not None and not (isinstance(client, str) and CLIENT_RE.match(client)):
+            if client is not None and not (isinstance(client, str) and CLIENT_RE.fullmatch(client)):
                 return self.send_json(400, {"error": "invalid request"})
             voter = app.hasher.key(self.client_ip() + "|" + (client or ""))
             stored = app.store.add_vote(page.rstrip("/"), helpful, comment,
@@ -2700,10 +2706,10 @@ def make_handler(app):
             if data is None:
                 return self.send_json(400, {"error": "invalid request"})
             client = data.get("client")
-            if not (isinstance(client, str) and CLIENT_RE.match(client)):
+            if not (isinstance(client, str) and CLIENT_RE.fullmatch(client)):
                 return self.send_json(400, {"error": "invalid request"})
             voter = app.hasher.key(self.client_ip() + "|" + client)
-            if not app.live_limiter.allow(voter):
+            if not (app.live_ip_limiter.allow(app.hasher.key(self.client_ip())) and app.live_limiter.allow(voter)):
                 return self.send_json(429, {"error": "too many requests"}, {"Retry-After": str(RATE_WINDOW)})
             result = app.live.vote(data.get("run"), data.get("choice"), voter)
             if result is None:

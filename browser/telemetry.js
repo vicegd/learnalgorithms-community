@@ -277,8 +277,19 @@ function attachGlobalListeners() {
   });
 }
 
+/** The cookieless visit counter of all the author's websites (stats.garcia.at). It follows the changes of page by itself, and knows the browsers of the author. */
+let counting = false;
+function loadCounter() {
+  if (counting || !isProductionHost() || navigator.webdriver) return;
+  if (document.documentElement.hasAttribute('data-embed') || window.location.pathname.startsWith('/admin')) return;
+  counting = true;
+  const script = document.createElement('script'); script.src = 'https://stats.garcia.at/s.js'; script.async = true;
+  document.head.appendChild(script);
+}
+
 export function onRouteDidUpdate({location, previousLocation}) {
   if (typeof window === 'undefined') return;
+  loadCounter();
   attachGlobalListeners();
 
   const nextPage = normalizePath(location.pathname);

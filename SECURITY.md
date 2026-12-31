@@ -5,7 +5,7 @@
 This policy covers:
 
 - the website [learnalgorithms.dev](https://learnalgorithms.dev) and its source code;
-- the API at `api.learnalgorithms.dev` (see [api/THREAT-MODEL.md](api/THREAT-MODEL.md)).
+- the API at `api.learnalgorithms.dev`.
 
 ## Reporting a vulnerability
 
