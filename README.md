@@ -1,0 +1,28 @@
+# learnalgorithms.dev, in the open
+
+[learnalgorithms.dev](https://learnalgorithms.dev) is a free course on algorithms: lessons, a visualizer, practice, flashcards and more. This repository is its public side.
+
+## Tell us something
+
+| | |
+| :--- | :--- |
+| Something is wrong | [Report an error](https://github.com/vicegd/learnalgorithms-community/issues/new?template=1-report-error.yml) |
+| Something could be better | [Suggest an improvement](https://github.com/vicegd/learnalgorithms-community/issues/new?template=2-suggest-improvement.yml) |
+| Something is not clear | [Ask in public](https://github.com/vicegd/learnalgorithms-community/issues/new?template=3-ask-question.yml), or [in private](https://learnalgorithms.dev/ask), without an account |
+
+The links at the end of each page of the course open the same forms, with the page already filled in.
+
+## See what we do with the data
+
+The site has no accounts and no identifying cookies, and it does not collect personal data. You do not have to believe it: this is the code.
+
+- [`browser/telemetry.js`](browser/telemetry.js): everything that a page of the site measures, and when it sends it.
+- [`server/server.py`](server/server.py): the server that receives it. It says what is kept, and what is thrown away.
+
+The same, in plain words, is in the [privacy page](https://learnalgorithms.dev/privacy).
+
+These files are copied from the repository of the site with each change, so please do not send pull requests: open an issue. For a security problem, see [SECURITY.md](SECURITY.md).
+
+## License
+
+You can read this code and check it, but it is not free software: see [LICENSE](LICENSE), or its [summary](https://learnalgorithms.dev/license). The Java implementations of the algorithms are in [vicegd/algorithms](https://github.com/vicegd/algorithms), under the MIT License.

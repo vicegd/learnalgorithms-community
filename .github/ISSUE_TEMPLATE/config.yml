@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: learnalgorithms.dev
+    url: https://learnalgorithms.dev
+    about: Browse the lessons.
+  - name: Ask a private question
+    url: https://learnalgorithms.dev/ask
+    about: Ask the teacher anonymously, without a GitHub account.
+  - name: Anything else
+    url: https://learnalgorithms.dev/contact
+    about: Write an email to the author (teaching with the site, permissions, proposals).
