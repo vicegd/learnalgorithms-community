@@ -269,7 +269,7 @@ function attachGlobalListeners() {
     const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!link || !link.closest('main')) return;
     const href = link.getAttribute('href') || '';
-    if (href.includes('github.com/vicegd/algorithms')) {
+    if (href.includes('github.com/vicegd/algorithms-java')) {
       trackEvent('resource_click', {kind: 'java_code', target: href.slice(0, 120)});
     } else if (/\/proofs(#|$)/.test(href)) {
       trackEvent('resource_click', {kind: 'proof', target: href.slice(0, 120)});

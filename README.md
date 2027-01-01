@@ -25,4 +25,4 @@ These files are copied from the repository of the site with each change, so plea
 
 ## License
 
-You can read this code and check it, but it is not free software: see [LICENSE](LICENSE), or its [summary](https://learnalgorithms.dev/license). The Java implementations of the algorithms are in [vicegd/algorithms](https://github.com/vicegd/algorithms), under the MIT License.
+You can read this code and check it, but it is not free software: see [LICENSE](LICENSE), or its [summary](https://learnalgorithms.dev/license). The Java implementations of the algorithms are in [vicegd/algorithms-java](https://github.com/vicegd/algorithms-java), under the MIT License.

@@ -86,7 +86,7 @@ Except for what sections 2, 3 and 4 allow:
 6. Other licenses
 
 - The Java implementations of the algorithms of the course are a separate
-  repository, https://github.com/vicegd/algorithms, published under the
+  repository, https://github.com/vicegd/algorithms-java, published under the
   MIT License.
 - Third-party software that the site depends on, such as React and Docusaurus,
   keeps its own license.
