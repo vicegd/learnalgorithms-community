@@ -1,11 +1,6 @@
-# Learn Algorithms Community
+# learnalgorithms.dev, in the open
 
-The public side of [learnalgorithms.dev](https://learnalgorithms.dev), a free course on algorithms: where readers tell us what to fix, and where anyone can check what the site does with its data.
-
-Live site: [learnalgorithms.dev](https://learnalgorithms.dev)  
-The code of the algorithms: [vicegd.github.io/algorithms](https://vicegd.github.io/algorithms/) (Java, JavaScript, Python and Llano, under the MIT License)
-
----
+[learnalgorithms.dev](https://learnalgorithms.dev) is a free course on algorithms: lessons, a visualizer, practice, flashcards and more. This repository is its public side.
 
 ## Tell us something
 
@@ -16,8 +11,6 @@ The code of the algorithms: [vicegd.github.io/algorithms](https://vicegd.github.
 | Something is not clear | [Ask in public](https://github.com/vicegd/learnalgorithms-community/issues/new?template=3-ask-question.yml), or [in private](https://learnalgorithms.dev/ask), without an account |
 
 The links at the end of each page of the course open the same forms, with the page already filled in.
-
----
 
 ## See what we do with the data
 
@@ -30,9 +23,6 @@ The same, in plain words, is in the [privacy page](https://learnalgorithms.dev/p
 
 These files are copied from the repository of the site with each change, so please do not send pull requests: open an issue. For a security problem, see [SECURITY.md](SECURITY.md).
 
----
-
 ## License
 
-MIT License · Copyright (c) 2026 [Vicente García Díaz](https://www.vicentegarciadiaz.com)  
-See [LICENSE](LICENSE) for details.
+You can read this code and check it, but it is not free software: see [LICENSE](LICENSE), or its [summary](https://learnalgorithms.dev/license). The Java implementations of the algorithms are in [vicegd/algorithms-java](https://github.com/vicegd/algorithms-java), under the MIT License.
