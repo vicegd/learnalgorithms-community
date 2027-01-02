@@ -34,5 +34,5 @@ These files are copied from the repository of the site with each change, so plea
 
 ## License
 
-Copyright (c) 2026 [Vicente García Díaz](https://www.vicentegarciadiaz.com). All rights reserved.  
-You can read this code and check it, but it is not free software: see [LICENSE](LICENSE), or its [summary](https://learnalgorithms.dev/license).
+MIT License · Copyright (c) 2026 [Vicente García Díaz](https://www.vicentegarciadiaz.com)  
+See [LICENSE](LICENSE) for details.

@@ -1,106 +1,21 @@
-learnalgorithms.dev — Copyright and terms of use
+MIT License
 
-Copyright (c) 2026 Vicente García Díaz. All rights reserved.
+Copyright (c) 2026 Vicente García Díaz
 
-1. Scope
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-These terms cover (a) everything published at https://learnalgorithms.dev: the
-written lessons, exercises and their solutions, proofs, summaries, diagrams,
-images, animations, its design and its brand (the name "learnalgorithms.dev" and
-its logo); and (b) the source code of the site and of its API, also the part that
-is in its public repository. Together, "the Material".
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-2. What you may do
-
-- Read, study and use the Material through the website, free of charge.
-- Link to any page of the website or file of the public repository.
-- Quote short fragments of the Material, with a clear reference to
-  learnalgorithms.dev, within the limits that copyright law allows (for
-  example, quotation for teaching, criticism or research).
-
-3. Teaching permission
-
-If you teach, you may use parts of the written lessons (figures, examples,
-exercises and their solutions, and fragments of the text) in your own classes,
-free of charge and without asking. You may:
-
-- include them in your slides, notes, assignments and exams;
-- adapt and translate them for those classes;
-- put an algorithm of the visualizer, with your own data, inside a page of
-  your virtual campus, with the code that its Embed button gives;
-- give the result to your students, on paper or on a platform that only they
-  can access.
-
-Under these conditions:
-
-- Mention learnalgorithms.dev, with a link if you can.
-- Use parts, not the whole: not complete chapters, nor the course.
-- Not for profit. The regular courses of schools and universities are
-  allowed, even if the students pay fees to the institution; courses, books
-  or products sold for profit are not.
-
-The slides of a chapter in PDF, at https://learnalgorithms.dev/slides, are an
-exception: you may show them in your classes and share them with your students
-complete, with their links and without changes. You may not publish them on
-another website, or use them for profit.
-
-The author may change or withdraw this permission for the future. You may
-still use with your students the materials that you prepared before.
-
-4. Llano, the pseudocode
-
-Llano is the pseudocode notation described at https://learnalgorithms.dev/llano.
-As an exception to the rest of these terms, anyone may use it in any work,
-free of charge and without asking, also in works that are sold or used for
-profit: books, articles, theses, classes, courses, exams and software. You may:
-
-- write and publish your own algorithms in Llano;
-- copy its words, its symbols and a summary of its rules, to explain them to
-  your readers;
-- copy its LaTeX definition;
-- translate or change the notation, if you say what you have changed.
-
-Mention Llano and learnalgorithms.dev if you can. If the author changes this
-permission in the future, what you had already published or prepared is not
-affected.
-
-This exception covers the notation. The complete text of its page, and the
-lessons and algorithms of the course that are written in Llano, follow the
-other sections.
-
-5. What you may not do without prior written permission
-
-Except for what sections 2, 3 and 4 allow:
-
-- Copy, reproduce, download in bulk, mirror or republish the Material, in
-  whole or in part, in any medium.
-- Modify, adapt, translate or create derivative works from it.
-- Distribute it, sell it or use it for commercial purposes.
-- Use the Material for text and data mining, including the training,
-  fine-tuning or evaluation of artificial intelligence models. The author
-  expressly reserves these rights under Article 4(3) of Directive (EU)
-  2019/790 and the national laws that implement it.
-- Use the name or the logo of learnalgorithms.dev in a way that suggests
-  that the author endorses you, your product or your service.
-
-6. Other licenses
-
-- The Java implementations of the algorithms of the course are a separate
-  repository, https://github.com/vicegd/algorithms-java, published under the
-  MIT License.
-- Third-party software that the site depends on, such as React and Docusaurus,
-  keeps its own license.
-
-7. No warranty
-
-The Material is provided "as is", without warranty of any kind. The author is
-not liable for any damage arising from its use.
-
-8. Permissions
-
-To ask for permission to use the Material in any way not allowed above,
-write to hello@learnalgorithms.dev.
-
-9. Governing law
-
-These terms are governed by Spanish law.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
